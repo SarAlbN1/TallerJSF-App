@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  tallerjsf:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: saralbn/tallerjsf:1.0.0
+    ports:
+      - "8080:8080"
+    environment:
+      PAYARA_ARGS: "--nocluster --autoBindHttp --deploymentDir /opt/payara/deployments --contextRoot /"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/ || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
