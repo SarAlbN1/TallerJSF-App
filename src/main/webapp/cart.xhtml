@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head><title>Carrito</title></h:head>
+<h:body>
+  <h1>Carrito</h1>
+  <h:messages globalOnly="true"/>
+
+  <h:dataTable value="#{carritoBean.items}" var="it" border="1">
+    <h:column>
+      <f:facet name="header">Id</f:facet>
+      #{it.id}
+    </h:column>
+    <h:column>
+      <f:facet name="header">Nombre</f:facet>
+      #{it.nombre}
+    </h:column>
+  </h:dataTable>
+
+  <h:form>
+    <h:commandButton value="Pagar" action="#{carritoBean.pay}" />
+    <h:outputText value=" " />
+    <h:commandButton value="Registrar nuevo producto" action="#{carritoBean.goAdd}" />
+    <h:outputText value=" " />
+    <h:commandButton value="Volver a Home" action="#{carritoBean.goHome}" immediate="true"/>
+  </h:form>
+</h:body>
+</html>

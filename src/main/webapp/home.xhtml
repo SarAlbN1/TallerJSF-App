@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head><title>Home - Taller JSF</title></h:head>
+<h:body>
+  <h1>Home</h1>
+  <h:messages globalOnly="true"/>
+
+  <h:form>
+    <h:commandButton value="Añadir producto" action="#{carritoBean.goAdd}" />
+    <h:outputText value=" " />
+    <h:commandButton value="Ver carrito" action="#{carritoBean.goCart}" />
+  </h:form>
+</h:body>
+</html>

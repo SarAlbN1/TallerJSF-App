@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+  <title>Taller JSF</title>
+</h:head>
+<h:body>
+  <h1>Carrito (Demo)</h1>
+
+  <h:messages globalOnly="true" />
+
+  <h:form>
+    <h:panelGrid columns="2">
+      <h:outputText value="Id:" />
+      <h:inputText value="#{carritoBean.id}" />
+      <h:outputText value="Nombre:" />
+      <h:inputText value="#{carritoBean.nombre}" />
+    </h:panelGrid>
+    <h:commandButton value="Agregar" action="#{carritoBean.add}" />
+  </h:form>
+
+  <h2>Ver carrito</h2>
+  <h:dataTable value="#{carritoBean.items}" var="it" border="1">
+    <h:column>
+      <f:facet name="header">Id</f:facet>
+      #{it.id}
+    </h:column>
+    <h:column>
+      <f:facet name="header">Nombre</f:facet>
+      #{it.nombre}
+    </h:column>
+  </h:dataTable>
+</h:body>
+</html>

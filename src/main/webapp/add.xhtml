@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head><title>Añadir producto</title></h:head>
+<h:body>
+  <h1>Añadir producto</h1>
+  <h:messages globalOnly="true"/>
+
+  <h:form>
+    <h:panelGrid columns="2">
+      <h:outputText value="Id:" />
+      <h:inputText value="#{carritoBean.id}" required="true" />
+      <h:outputText value="Nombre:" />
+      <h:inputText value="#{carritoBean.nombre}" required="true" />
+    </h:panelGrid>
+    <h:commandButton value="Agregar" action="#{carritoBean.add}" />
+    <h:outputText value=" " />
+    <h:commandButton value="Volver a Home" action="#{carritoBean.goHome}" immediate="true"/>
+  </h:form>
+</h:body>
+</html>
